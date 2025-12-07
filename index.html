@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deep Focus Pomodoro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>Deep Focus Pomodoro</h1>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- TIMER -->
+      <section class="panel panel-timer">
+        <div class="phase-label" id="phase-label">Ready</div>
+
+        <div class="timer-wrapper">
+          <div class="timer-circle">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="progress-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="progress-ring-value" id="progress-ring" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="timer-time" id="time-display">25:00</div>
+          </div>
+        </div>
+
+        <div class="cycle-indicator" id="cycle-indicator">
+          Cycle 1 • Focus
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="btn-start">Start</button>
+          <button class="btn" id="btn-pause">Pause</button>
+          <button class="btn subtle" id="btn-reset">Reset</button>
+          <button class="btn subtle" id="btn-skip">Skip phase</button>
+        </div>
+
+        <div class="options-row">
+          <label class="checkbox">
+            <input type="checkbox" id="auto-start-next" checked />
+            <span>Auto-start next phase</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="sound-enabled" checked />
+            <span>Sound on phase end</span>
+          </label>
+        </div>
+
+        <p class="hint">
+          Shortcuts: <kbd>Space</kbd> Start/Pause, <kbd>R</kbd> Reset
+        </p>
+      </section>
+
+      <!-- SETTINGS + STATS -->
+      <section class="panel panel-side">
+        <div class="side-grid">
+          <!-- SETTINGS -->
+          <div class="card">
+            <h2>Session settings</h2>
+            <div class="fields-grid">
+              <label class="field">
+                <span>Focus (min)</span>
+                <input type="number" id="focus-minutes" value="25" min="1" max="120" />
+              </label>
+              <label class="field">
+                <span>Short break (min)</span>
+                <input type="number" id="short-break-minutes" value="5" min="1" max="60" />
+              </label>
+              <label class="field">
+                <span>Long break (min)</span>
+                <input type="number" id="long-break-minutes" value="15" min="1" max="60" />
+              </label>
+              <label class="field">
+                <span>Cycles before long break</span>
+                <input type="number" id="cycles-before-long" value="4" min="1" max="10" />
+              </label>
+            </div>
+            <button class="btn" id="btn-apply-settings">Apply</button>
+          </div>
+
+          <!-- STATS -->
+          <div class="card">
+            <h2>Today’s stats</h2>
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat-label">Completed focus sessions</div>
+                <div class="stat-value" id="stat-sessions">0</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Total focus time</div>
+                <div class="stat-value" id="stat-minutes">0 min</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Current streak</div>
+                <div class="stat-value" id="stat-streak">0 days</div>
+              </div>
+            </div>
+            <p class="stat-note">
+              Stats are stored locally in your browser and reset per day.
+            </p>
+          </div>
+
+          <!-- MODE PRESETS -->
+          <div class="card">
+            <h2>Presets</h2>
+            <div class="preset-row">
+              <button class="chip" data-preset="classic">Classic 25 / 5</button>
+              <button class="chip" data-preset="long">Deep 50 / 10</button>
+              <button class="chip" data-preset="micro">Micro 15 / 3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Deep Focus Pomodoro • Client-side only • No tracking</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
